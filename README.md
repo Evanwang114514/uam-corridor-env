@@ -92,7 +92,14 @@ ACAC 是本研究目前最重要的异步多智能体强化学习方法。该算
 
 论文：Jung et al., *Agent-Centric Actor-Critic for Asynchronous Multi-Agent Reinforcement Learning*, ICML 2025。
 
-[论文原文（ICML 2025）](https://proceedings.mlr.press/v267/jung25a.html?utm_source=chatgpt.com) · [PDF 下载](https://raw.githubusercontent.com/mlresearch/v267/main/assets/jung25a/jung25a.pdf?utm_source=chatgpt.com)
+[论文原文（ICML 2025）](https://proceedings.mlr.press/v267/jung25a.html?utm_source=chatgpt.com) 
+
+
+**目前我觉得这一篇有一些疑问我们依旧没有解答，正在尝试做：**
+
+**1、acac在越是高压的环境下领先基线方法的百分比就越多，这个几乎可以说是acac的独有的一个现象，很多实验的方法在低压下和acac基本持平，但是一到高压下性能都会被拉开**
+
+**2、我觉得我们和acac一个很不一样的就是他的动作是有持续时间的但是我们的没有，我们的是一个瞬时的决策，但是不妨碍他在我们的环境取得很不错的性能，我在想能不能直接设计扩展一个针对我们离散事件的 acac如果做出来我们的贡献也就有别于acac了**
 
 ## **三、目前正在推进的研究方向**
 
