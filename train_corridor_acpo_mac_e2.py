@@ -152,7 +152,7 @@ def estimates(np, data, method, values, boundary, gamma, lam):
                     adv[left,lane,role] = carry
                     targets[left,lane,role] += carry
                     if valid[left,lane,role]:
-                        counts[role][dt] += 1
+                        counts[role][int(dt)] += 1
                         reward_sums[role] += float(subtotal)
                     right, next_role, next_v = left, role, values[left,lane,role]
             lo = hi
@@ -649,7 +649,14 @@ def run(cli):
                  reference="历史 MAPPO 只保留配对评估记录，不声明在本轮独立重放其四种子模型"))
     path=cli.output/"PROTOCOL.json"
     if path.exists() and base.read(path)!=manifest:
-        raise ValueError("已有输出的训练协议不同；不能覆盖恢复点")
+        prior = base.read(path)
+        expected = old.canonical(manifest)
+        expected["source_hashes"]["entry"] = cli.resume_legacy_code
+        if not cli.resume_legacy_code or prior != expected:
+            raise ValueError("除已明确指定的旧脚本哈希外，训练合同必须完全一致")
+        base.save(cli.output/"RESUME_PATCH.json",dict(old=cli.resume_legacy_code,
+                  new=manifest["source_hashes"]["entry"],fix="日志间隔键转换为 Python int"))
+        manifest = prior
     if not path.exists():
         base.save(path,manifest)
     base.save(cli.output/"DEMAND_BANK.json",dict(train=[asdict(r) for r in rows],
@@ -703,6 +710,7 @@ def main():
     p.add_argument("--device",choices=("cuda","cpu"),default="cuda")
     p.add_argument("--allow-trusted-checkpoints",action="store_true")
     p.add_argument("--self-test",action="store_true")
+    p.add_argument("--resume-legacy-code", help="仅接受对应旧脚本 SHA256 的原合同，不改写旧身份")
     cli=p.parse_args()
     if cli.self_test:
         if cli.device!="cpu":
